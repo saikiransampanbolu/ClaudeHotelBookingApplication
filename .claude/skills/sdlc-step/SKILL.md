@@ -49,6 +49,7 @@ Usage: `/sdlc-step <step> [notes]` where `<step>` is one of `requirements`, `arc
 
 ## 4. Workflow
 
+0. **Session state.** Read `.claude/session/STATE.md`. If its Stage differs from the requested step, say so before proceeding. When the step finishes (step 7), update Stage, Active doc, Loop iteration and Next step in STATE.md (pointers only; never copy doc content).
 1. **Resolve the step** using the map above. Read `CLAUDE.md` Rules and the prior artifacts the step needs (requirements → architecture → design-review → impl-plan → review → verification).
 2. **Check the entry gate.** If it fails, report what is missing and which step should run first. Do not proceed.
 3. **Delegate** to the mapped agent (Agent tool, `subagent_type` = agent name). The brief must name: the step, the instructions file to follow, the prior artifacts to read, the single output to produce, the revision/iteration number, and any findings to address. Produce only that step's artifact.
