@@ -6,7 +6,7 @@ Reviewer role: Claude as senior reviewer. Scope: risks and gaps before any produ
 
 | # | Severity | Finding in rev 1 | Decision (applied in architecture rev 2) |
 |---|----------|------------------|------------------------------------------|
-| D1 | **High** | Availability was only checked by query, so two concurrent requests could both pass and double-book (FR-13). | Add `booking_nights` with `UNIQUE(room_id, night)`; booking inserts inside `BEGIN IMMEDIATE`. The database, not application code, is the final guard. |
+| D1 | **High** | Availability was only checked by query, so two concurrent requests could both pass and double-book (FR-13). | Add `booking_nights` with `UNIQUE(room_id, night)`; booking inserts inside `BEGIN IMMEDIATE`. The database, not application , is the final guard. |
 | D2 | **High** | Payment charged inside the booking transaction would hold the write lock during an external call. | Charge first, reserve second; on lost race, auto-refund and return 409. |
 | D3 | High | Guest lookup could reveal whether a code exists. | Same 404 for wrong code and wrong email; rate-limit lookups. |
 | D4 | Medium | Cancelling by status flag only would leave nights blocked. | Cancel deletes `booking_nights` rows in the same transaction. |
